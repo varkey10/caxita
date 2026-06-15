@@ -1,12 +1,11 @@
 import 'package:caxita/bloc/flight_bloc.dart';
-import 'package:caxita/bloc/flight_event.dart';
 import 'package:caxita/bloc/flight_state.dart';
 import 'package:caxita/core/core_colors.dart/appcolors.dart';
-import 'package:caxita/widgets/filter_sheet.dart';
-import 'package:caxita/widgets/flight_app_header.dart';
-import 'package:caxita/widgets/flight_bottom_bar.dart';
-import 'package:caxita/widgets/flight_card.dart';
-import 'package:caxita/widgets/sort_sheet.dart';
+import 'package:caxita/widgets/home_widgets/filter_sheet.dart';
+import 'package:caxita/widgets/home_widgets/flight_app_header.dart';
+import 'package:caxita/widgets/home_widgets/flight_bottom_bar.dart';
+import 'package:caxita/widgets/home_widgets/flight_card.dart';
+import 'package:caxita/widgets/home_widgets/sort_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -21,7 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<FlightBloc>().add(LoadFlights());
+    context.read<FlightBloc>().loadFlights();
   }
 
   void _showFilterSheet(BuildContext ctx, FlightLoaded state) {
@@ -51,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF2F4F8),
+      backgroundColor: CaxitaColors.homeBbcolor,
       body: Stack(
         children: [
           Column(
@@ -82,7 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     if (state is FlightLoaded) {
                       final trips = state.displayedTrips;
                       if (trips.isEmpty) {
-                        return const Center(child: Text('No flights found.'));
+                        return const Center(child: Text('No Data found.'));
                       }
                       return ListView.builder(
                         padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
@@ -97,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
           Positioned(
-            bottom:30,
+            bottom: 30,
             left: 0,
             right: 0,
             child: BlocBuilder<FlightBloc, FlightState>(

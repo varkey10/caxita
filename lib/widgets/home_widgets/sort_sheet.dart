@@ -1,7 +1,7 @@
 import 'package:caxita/bloc/flight_bloc.dart';
-import 'package:caxita/bloc/flight_event.dart';
 import 'package:caxita/bloc/flight_state.dart';
 import 'package:caxita/core/core_colors.dart/appcolors.dart';
+import 'package:caxita/widgets/home_widgets/home_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -17,12 +17,6 @@ class _SortSheetState extends State<SortSheet> {
   String? _field;
   bool _ascending = true;
 
-  static const _options = [
-    ('airline', 'Airline'),
-    ('duration', 'Duration'),
-    ('price', 'Price'),
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -32,20 +26,19 @@ class _SortSheetState extends State<SortSheet> {
 
   void _apply() {
     if (_field != null) {
-      context
-          .read<FlightBloc>()
-          .add(SortFlights(field: _field!, ascending: _ascending));
+      context.read<FlightBloc>().sortFlights(_field!, _ascending);
     }
     Navigator.pop(context);
   }
 
   void _reset() => setState(() {
-        _field = null;
-        _ascending = true;
-      });
+    _field = null;
+    _ascending = true;
+  });
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<FlightBloc>();
     return Container(
       margin: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -64,8 +57,7 @@ class _SortSheetState extends State<SortSheet> {
                   child: Text(
                     'Sort Flight By',
                     textAlign: TextAlign.center,
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
                 GestureDetector(
@@ -77,22 +69,27 @@ class _SortSheetState extends State<SortSheet> {
                       color: CaxitaColors.buttonColor,
                       shape: BoxShape.circle,
                     ),
-                    child:
-                        const Icon(Icons.close, color: Colors.white, size: 16),
+                    child: const Icon(
+                      Icons.close,
+                      color: Colors.white,
+                      size: 16,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
           // Sort options
-          ..._options.map((opt) {
+          ...cubit.options.map((opt) {
             final (key, label) = opt;
             final isActive = _field == key;
             return Column(
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 20, vertical: 10),
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
                   child: Row(
                     children: [
                       Expanded(
@@ -136,36 +133,25 @@ class _SortSheetState extends State<SortSheet> {
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
             child: Row(
               children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: _reset,
-                    style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: CaxitaColors.buttonColor),
-                      foregroundColor: CaxitaColors.buttonColor,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                    ),
-                    child: const Text('Reset',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
-                  ),
+                SubmitButton(
+                  width: 150,
+                  backgroundColor: CaxitaColors.buttonColor,
+                  label: "Reset",
+                  borderRadius: 5,
+                  onPressed: () {
+                    _reset();
+                  },
                 ),
                 const SizedBox(width: 12),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: _apply,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: CaxitaColors.buttonColor,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                    ),
-                    child: const Text('Done',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
-                  ),
+                SubmitButton(
+                  width: 150,
+
+                  backgroundColor: CaxitaColors.buttonColor,
+                  label: "Done",
+                  borderRadius: 5,
+                  onPressed: () {
+                    _apply();
+                  },
                 ),
               ],
             ),

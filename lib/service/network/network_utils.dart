@@ -1,87 +1,21 @@
 import 'package:caxita/service/network/baseUrl.dart';
 import 'package:dio/dio.dart';
 
-
-
 /// A utility class for making API calls using Dio
-
 
 class ApiService {
   final Dio _dio = Dio();
 
-  /// POST request
-  Future<Map<String, dynamic>> postData({
-    required String endPoint,
-    Map<String, dynamic>? body,
-  }) async {
-    try {
-      var urls = APiendpoints.baseUrl;
-      final response = await _dio.post(
-        urls + endPoint,
-        data: body,
-        options: Options(headers: {"x-api-key": "reqres-free-v1"}),
-      );
-      return _processResponse(response);
-    } on DioException catch (e) {
-      throw _handleDioError(e);
-    }
-  }
-
   /// GET request
   Future<Map<String, dynamic>> getData({
-    required String endPoint,
     Map<String, dynamic>? query,
     Map<String, String>? headers,
-    required bool isforcred,
   }) async {
     try {
       var urls = APiendpoints.baseUrl;
-
       final response = await _dio.get(
-        urls + endPoint,
+        urls,
         queryParameters: query,
-        options: Options(headers: headers ?? {"x-api-key": "reqres-free-v1"}),
-      );
-      return _processResponse(response);
-    } on DioException catch (e) {
-      throw _handleDioError(e);
-    }
-  }
-
-  /// PUT request
-  Future<Map<String, dynamic>> putData({
-    required String endPoint,
-    Map<String, dynamic>? body,
-    Map<String, String>? headers,
-    required bool isforcred,
-  }) async {
-    try {
-      var urls = APiendpoints.baseUrl;
-
-      final response = await _dio.put(
-        urls + endPoint,
-        data: body,
-        options: Options(headers: headers ?? {"x-api-key": "reqres-free-v1"}),
-      );
-      return _processResponse(response);
-    } on DioException catch (e) {
-      throw _handleDioError(e);
-    }
-  }
-
-  /// DELETE request
-  Future<Map<String, dynamic>> deleteData({
-    required String endPoint,
-    Map<String, dynamic>? body,
-    Map<String, String>? headers,
-    required bool isforcred,
-  }) async {
-    try {
-      var urls = APiendpoints.baseUrl;
-
-      final response = await _dio.delete(
-        urls + endPoint,
-        data: body,
         options: Options(headers: headers ?? {"x-api-key": "reqres-free-v1"}),
       );
       return _processResponse(response);

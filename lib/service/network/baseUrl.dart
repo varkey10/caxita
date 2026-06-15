@@ -1,5 +1,4 @@
 class APiendpoints {
-  static String baseUrl = "https://reqres.in/api/";
+  static String baseUrl = "http://103.214.233.90/result.json";
   
-  // static String userRegistration = "https://reqres.in/api/register";
 }

@@ -33,4 +33,10 @@ class CaxitaTextFields {
     fontWeight: FontWeight.w500,
     fontFamily: 'Roboto',
   );
+
+  static TextStyle sortfilter = TextStyle(
+    color: Colors.white,
+    fontWeight: FontWeight.w600,
+    fontFamily: 'Roboto',
+  );
 }

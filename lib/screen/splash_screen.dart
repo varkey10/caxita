@@ -1,6 +1,6 @@
 import 'package:caxita/core/core_colors.dart/appcolors.dart';
 import 'package:caxita/core/textFields.dart';
-import 'package:caxita/widgets/home_widgets.dart';
+import 'package:caxita/widgets/home_widgets/home_widgets.dart';
 import 'package:flutter/material.dart';
 
 class SplashScreen extends StatelessWidget {

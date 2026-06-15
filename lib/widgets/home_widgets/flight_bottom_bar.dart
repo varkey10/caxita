@@ -1,4 +1,5 @@
 import 'package:caxita/core/core_colors.dart/appcolors.dart';
+import 'package:caxita/core/textFields.dart';
 import 'package:flutter/material.dart';
 
 class FlightBottomBar extends StatelessWidget {
@@ -36,28 +37,18 @@ class FlightBottomBar extends StatelessWidget {
                 topLeft: Radius.circular(14),
                 bottomLeft: Radius.circular(14),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.sort, color: Colors.white, size: 18),
+                 Image(image: AssetImage('assets/images/Vector (1).png'), width: 18, height: 18),
                   SizedBox(width: 6),
-                  Text(
-                    'Sort',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  Text('Sort', style: CaxitaTextFields.sortfilter),
                 ],
               ),
             ),
           ),
 
-          Container(
-            width: 1,
-            height: 24,
-            color: Colors.white38,
-          ),
+          Container(width: 1, height: 24, color: Colors.white38),
 
           Expanded(
             child: InkWell(
@@ -66,18 +57,12 @@ class FlightBottomBar extends StatelessWidget {
                 topRight: Radius.circular(14),
                 bottomRight: Radius.circular(14),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.tune, color: Colors.white, size: 18),
+              Image(image: AssetImage('assets/images/Vector.png'), width: 18, height: 18),
                   SizedBox(width: 6),
-                  Text(
-                    'Filter',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  Text('Filter', style: CaxitaTextFields.sortfilter),
                 ],
               ),
             ),

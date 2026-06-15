@@ -29,7 +29,6 @@ class FlightAppHeader extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.arrow_back, color: Colors.white),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Row(

@@ -212,7 +212,7 @@ class RouteMiddle extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 2),
               child: ImageIcon(
-                AssetImage('assets/images/Vector.png'),
+                AssetImage('assets/images/fontisto_plane.png'),
                 size: 16,
                 color: CaxitaColors.buttonColor,
               ),

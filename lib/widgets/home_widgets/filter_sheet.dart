@@ -1,7 +1,7 @@
 import 'package:caxita/bloc/flight_bloc.dart';
-import 'package:caxita/bloc/flight_event.dart';
 import 'package:caxita/bloc/flight_state.dart';
 import 'package:caxita/core/core_colors.dart/appcolors.dart';
+import 'package:caxita/widgets/home_widgets/home_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -23,7 +23,7 @@ class _FilterSheetState extends State<FilterSheet> {
   }
 
   void _apply() {
-    context.read<FlightBloc>().add(FilterByAirlines(_selected.toList()));
+    context.read<FlightBloc>().filterByAirlines(_selected.toList());
     Navigator.pop(context);
   }
 
@@ -61,7 +61,11 @@ class _FilterSheetState extends State<FilterSheet> {
                       color: CaxitaColors.buttonColor,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.close, color: Colors.white, size: 16),
+                    child: const Icon(
+                      Icons.close,
+                      color: Colors.white,
+                      size: 16,
+                    ),
                   ),
                 ),
               ],
@@ -104,16 +108,22 @@ class _FilterSheetState extends State<FilterSheet> {
                 final checked = _selected.contains(airline);
                 return InkWell(
                   onTap: () => setState(() {
-                    checked ? _selected.remove(airline) : _selected.add(airline);
+                    checked
+                        ? _selected.remove(airline)
+                        : _selected.add(airline);
                   }),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 2),
+                      horizontal: 20,
+                      vertical: 2,
+                    ),
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(airline,
-                              style: const TextStyle(fontSize: 14)),
+                          child: Text(
+                            airline,
+                            style: const TextStyle(fontSize: 14),
+                          ),
                         ),
                         Checkbox(
                           value: checked,
@@ -140,36 +150,25 @@ class _FilterSheetState extends State<FilterSheet> {
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
             child: Row(
               children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: _reset,
-                    style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: CaxitaColors.buttonColor),
-                      foregroundColor: CaxitaColors.buttonColor,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                    ),
-                    child: const Text('Reset',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
-                  ),
+                SubmitButton(
+                  width: 150,
+                  backgroundColor: CaxitaColors.buttonColor,
+                  label: "Reset",
+                  borderRadius: 5,
+                  onPressed: () {
+                    _reset();
+                  },
                 ),
+
                 const SizedBox(width: 12),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: _apply,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: CaxitaColors.buttonColor,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                    ),
-                    child: const Text('Done',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
-                  ),
+                SubmitButton(
+                  width: 150,
+                  backgroundColor: CaxitaColors.buttonColor,
+                  label: "Done",
+                  borderRadius: 5,
+                  onPressed: () {
+                    _apply();
+                  },
                 ),
               ],
             ),
